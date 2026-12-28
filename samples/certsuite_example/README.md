@@ -34,7 +34,7 @@ In particular, two namespaces are created, called `test-cnf` and `production-cnf
 
 Other resources related to the pods under test are also deployed:
 
-- Configuration for istio injection, in order to install istio-proxy container on each pod, if istio/Aspenmesh is installed in the cluster. This is only done if `certsuite_enable_service_mesh` control flag is set to `true` (`false` by default).
+- Configuration for istio injection, in order to install istio-proxy container on each pod, if istio/Aspenmesh is installed in the cluster. This is only done if `certsuite_enable_service_mesh` control flag is set to `true` (`false` by default). The sidecar check accepts both a regular container and a native sidecar (`spec.initContainers`, used by Aspen Mesh 1.31+).
 - (If no default StorageClass is present in the cluster) Local StorageClass and PersistentVolumes, attached to the pods under test in `production-cnf` namespace.
 - A custom SCC applied to all the pods. This SCC follows the Verizon recommendations to use best practices for deploying pods securely.
 - Resource quotas, extracted from [this repository](https://github.com/redhat-best-practices-for-k8s/certsuite-sample-workload/blob/main/test-target/resource-quota.yaml).
